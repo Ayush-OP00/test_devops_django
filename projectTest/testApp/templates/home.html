@@ -12,7 +12,7 @@
         Fill this Form and Submit
     </H2>
     <form action="" method="post" enctype="multipart/form-data">
-
+        {% csrf_token %}
         <label for="name">Enter the Name:</label>
         <input type="text" id="name" name="name" ><br><br>
 
