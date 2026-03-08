@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -119,5 +120,14 @@ STATIC_URL = 'static/'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
+
+# TO HANDLE THE UPLOAD FILES IN THE MEDIA FOLDER
+MEDIA_URL = '/media'
+
+# WE WILL BE GIVING THE REFERENCE OF BASE DIRECTORY IN WHICH THE MEDIA FOLDER EXIST
+# MEDIA_ROOT = BASE_DIR/ 'media'
+MEDIA_ROOT = os.path.join(BASE_DIR/'media')
+#THE ABOVE LINE REPRESNTS THAT WE HAVE TAKEN A REFERENCE FROM THE PARENT FILE ABOVE 
+
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
