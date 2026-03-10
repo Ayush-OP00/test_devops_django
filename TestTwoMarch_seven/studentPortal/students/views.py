@@ -18,8 +18,5 @@ def home(request):
         return redirect('/')
     
      #json -> {}
-    data_front = {'data' : user_data} #this is the DICTIONARY
-    return render (request, 'home.html')
-    
-
-    return render(request, 'home.html')
+    # data_front = {'data' : user_data} #this is the DICTIONARY created as "data_front"
+    return render (request, 'home.html', {'data' : user_data})  #declared the dictionary in the return command itself
