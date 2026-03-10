@@ -122,7 +122,7 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 # TO HANDLE THE UPLOAD FILES IN THE MEDIA FOLDER
-MEDIA_URL = '/media'
+MEDIA_URL = '/media/'
 
 # WE WILL BE GIVING THE REFERENCE OF BASE DIRECTORY IN WHICH THE MEDIA FOLDER EXIST
 # MEDIA_ROOT = BASE_DIR/ 'media'

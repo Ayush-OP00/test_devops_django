@@ -4,6 +4,8 @@ from students.models import studentTable
 # Create your views here.
 def home(request):
     # return HttpResponse ("Hello, World! This is the Home Page of Student Portal")
+
+    user_data = studentTable.objects.all() #SELECT * FROM studentTable
     if request.method == 'POST':
         name = request.POST.get('name')
         email = request.POST.get('email')
@@ -11,6 +13,13 @@ def home(request):
         branch = request.POST.get('branch')
         city = request.POST.get('city')
 
+        #This is the ORM: 
         studentTable.objects.create(name=name, email=email, college=college, branch=branch, city=city)
         return redirect('/')
+    
+     #json -> {}
+    data_front = {'data' : user_data} #this is the DICTIONARY
+    return render (request, 'home.html')
+    
+
     return render(request, 'home.html')
