@@ -19,4 +19,7 @@ def home(request):
     
      #json -> {}
     # data_front = {'data' : user_data} #this is the DICTIONARY created as "data_front"
-    return render (request, 'home.html', {'data' : user_data})  #declared the dictionary in the return command itself
+    return render (request, 'home.html')  #declared the dictionary in the return command itself
+def student_details(request):
+    user_data = studentTable.objects.all()
+    return render (request, 'studentDetails.html', {'data' : user_data})

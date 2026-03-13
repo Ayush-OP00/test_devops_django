@@ -26,19 +26,12 @@
         <label for="city">City:</label>
         <input type="text" id="city" name="city" required><br><br>
 
-        <input type="submit" value="Submit">
+        <input type="submit" value="Submit"><br><br>
     </form>
-
-    <h1>Students data</h1>
-    <!--  This is in a JINJA format used to render data from the backend recognized by the django HTML.-->
-      <!-- However this returns the data in the list (& looks unorganized) -->
-      <!-- {{data}} --> 
-       <!-- Now we will be using the for loop from python using the JINJA FORMAT to render the list of students -->
-        {%for user in data%}
-        <h3>Name:{{user.name}}, E-mail:{{user.email}}, College:{{user.college}}, Brach:{{user.branch}}, ]City:{{user.city}} </h3>
-        <br>
-        {% endfor %}
-
+    
+   
+    <button type="button" onclick="location.href='{%url 'student_details' %}'">Check Profile </button>
+    
    
 </body>
 </html>
