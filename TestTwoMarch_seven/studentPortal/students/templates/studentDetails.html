@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>student details</title>
+</head>
+<body>
+     <h1>Students Details</h1>
+    <!--  This is in a JINJA format used to render data from the backend recognized by the django HTML.-->
+      <!-- However this returns the data in the list (& looks unorganized) -->
+      <!-- {{data}} --> 
+       <!-- Now we will be using the for loop from python using the JINJA FORMAT to render the list of students -->
+        {% for student in data %}
+        <p>Name: {{ student.name }}</p>
+        <p>Email: {{ student.email }}</p>
+        <p>College: {{ student.college }}</p>    
+        <p>Branch: {{ student.branch }}</p>    
+        <p>City: {{ student.city }}</p>
+        <hr>
+        {% endfor %}
+
+        <button type="button" onclick="location.href='{%url 'home' %}'">New registration/Back to home  </button>
+    
+</body>
+</html>

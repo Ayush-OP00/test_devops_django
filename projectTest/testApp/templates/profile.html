@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile page</title>
+</head>
+<body>
+    <h2>Check your profile in the below list!!</h2>
+
+    {% for user in data %}
+    <p><strong>Name:</strong>{{user.name}}</p><br>
+    <p><strong>Mobile:</strong>{{user.mobile}}</p><br>
+    <p><strong>Email:</strong>{{user.email}}</p><br>
+    {% if user.file  %}
+    <img src="{{user.file.url}}" width="200"><hr>
+    {% endif %}
+    <br>
+    
+    {% endfor %}
+    <hr>
+    <button type="button" onclick="location.href='{% url 'home' %}'">Back to Home</button>
+
+</body>
+</html>

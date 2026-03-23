@@ -1,0 +1,20 @@
+# Virtual environments
+env/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Django
+db.sqlite3
+media/
+migrations/
+media/*
+# Environment variables
+.env
+
+# VS Code
+.vscode/
+
+.png
