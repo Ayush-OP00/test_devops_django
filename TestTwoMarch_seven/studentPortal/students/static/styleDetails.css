@@ -1,0 +1,86 @@
+/* Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* Colors (same palette as before) */
+:root {
+    --bg: #fdf6f0;
+    --primary: #e07a5f;
+    --secondary: #f2cc8f;
+    --accent: #3d405b;
+    --white: #ffffff;
+    --text: #2b2b2b;
+    --light-text: #6c757d;
+    --shadow: rgba(0, 0, 0, 0.08);
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Container */
+.container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 30px;
+}
+
+/* Student Card */
+.student-card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px var(--shadow);
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.student-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Text Styling */
+.student-card p {
+    margin: 5px 0;
+    color: var(--text);
+}
+
+.student-card p span {
+    font-weight: 500;
+    color: var(--accent);
+}
+
+/* Button */
+button {
+    display: block;
+    width: 100%;
+    margin-top: 30px;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #d65a3a;
+    transform: translateY(-2px);
+}
