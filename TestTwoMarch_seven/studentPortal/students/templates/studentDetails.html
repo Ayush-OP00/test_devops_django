@@ -18,14 +18,16 @@
     <div class="card">
         <p><strong>Name:</strong> {{ student.name }}</p>
         <p><strong>Email:</strong> {{ student.email }}</p>
-        <p><strong>Mobile:</strong> {{ student.mobile }}</p>
+        <p><strong>College:</strong> {{ student.college }}</p>
 
-        {% if student.file %}
-        <p><strong>File:</strong> 
-            <a href="{{ student.file.url }}" target="_blank">View File</a>
-        </p>
+        {% if student.branch %}
+        <p><strong>Branch:</strong> {{ student.branch }}</p>
         {% endif %}
+
+        <p><strong>City:</strong> {{ student.city }}</p>
     </div>
+    {% empty %}
+    <p style="text-align:center;">No student records found.</p>
     {% endfor %}
 
     <button onclick="location.href='{% url 'home' %}'">

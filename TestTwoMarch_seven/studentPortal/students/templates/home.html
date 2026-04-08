@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TEST APP</title>
+    <title>Student Portal</title>
 
     {% load static %}
     <link rel="stylesheet" href="{% static 'styleHome.css' %}">
@@ -13,28 +13,31 @@
 <div class="container">
 
     <h1>Student Portal</h1>
-    <h2>Fill this Form and Submit</h2>
+    <h2>Fill the form to register</h2>
 
-    <form method="post" enctype="multipart/form-data">
+    <form method="post">
         {% csrf_token %}
 
-        <label>Name:</label>
+        <label>Full Name:</label>
         <input type="text" name="name" required>
-
-        <label>Mobile:</label>
-        <input type="text" name="mobile" required>
 
         <label>Email:</label>
         <input type="email" name="email" required>
 
-        <label>Upload File:</label>
-        <input type="file" name="file">
+        <label>College:</label>
+        <input type="text" name="college" required>
+
+        <label>Branch (optional):</label>
+        <input type="text" name="branch">
+
+        <label>City:</label>
+        <input type="text" name="city" required>
 
         <input type="submit" value="Submit">
     </form>
 
     <button onclick="location.href='{% url 'student_details' %}'">
-        View Profile
+        View Students
     </button>
 
 </div>
