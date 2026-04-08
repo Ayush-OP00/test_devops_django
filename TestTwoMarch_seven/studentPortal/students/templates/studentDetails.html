@@ -3,24 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>student details</title>
+    <title>Student Details</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styleDetails.css' %}">
 </head>
 <body>
-     <h1>Students Details</h1>
-    <!--  This is in a JINJA format used to render data from the backend recognized by the django HTML.-->
-      <!-- However this returns the data in the list (& looks unorganized) -->
-      <!-- {{data}} --> 
-       <!-- Now we will be using the for loop from python using the JINJA FORMAT to render the list of students -->
-        {% for student in data %}
-        <p>Name: {{ student.name }}</p>
-        <p>Email: {{ student.email }}</p>
-        <p>College: {{ student.college }}</p>    
-        <p>Branch: {{ student.branch }}</p>    
-        <p>City: {{ student.city }}</p>
-        <hr>
-        {% endfor %}
 
-        <button type="button" onclick="location.href='{%url 'home' %}'">New registration/Back to home  </button>
-    
+<div class="container">
+
+    <h1>Student Details</h1>
+
+    {% for student in data %}
+    <div class="card">
+        <p><strong>Name:</strong> {{ student.name }}</p>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+        <p><strong>Mobile:</strong> {{ student.mobile }}</p>
+
+        {% if student.file %}
+        <p><strong>File:</strong> 
+            <a href="{{ student.file.url }}" target="_blank">View File</a>
+        </p>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <button onclick="location.href='{% url 'home' %}'">
+        Back to Home
+    </button>
+
+</div>
+
 </body>
 </html>
